@@ -1,12 +1,8 @@
-if (typeof document !== "undefined") {
-  import("./style.css").then(() => {
-    const app = document.querySelector<HTMLParagraphElement>("#app");
-    if (app) {
-      app.textContent = "If you can see this, Tailwind is working.";
-    }
-  });
-}
+// =====================================================
+// Punto de entrada: aquí probamos las funciones de cinema.ts
+// Ejecutar con:  npm run console
+// =====================================================
+import { createSeatMatrix, displaySeats } from "./cinema";
 
-console.log("Hello from src/main.ts");
-
-export {};
+const seats = createSeatMatrix();
+displaySeats(seats);
