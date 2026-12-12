@@ -66,3 +66,25 @@ export function displaySeats(seats: number[][]): void {
   }
   console.log("");
 }
+
+/**
+ * Reserva el asiento indicado por fila y columna.
+ * Valida que la posición exista y que el asiento esté libre.
+ * Si todo está bien, cambia su valor de 0 a 1.
+ * Devuelve un mensaje que dice si la reserva funcionó o falló.
+ */
+export function reserveSeat(seats: number[][], row: number, col: number): string {
+  // 1) ¿Existe ese asiento en la sala?
+  if (row < 0 || row >= ROWS || col < 0 || col >= COLUMNS) {
+    return `❌ Error: el asiento (fila ${row}, columna ${col}) no existe en la sala.`;
+  }
+
+  // 2) ¿Ya está ocupado?
+  if (seats[row][col] === OCCUPIED) {
+    return `❌ El asiento (fila ${row}, columna ${col}) ya está ocupado.`;
+  }
+
+  // 3) Está libre: lo reservamos
+  seats[row][col] = OCCUPIED;
+  return `✅ Reserva confirmada: fila ${row}, columna ${col}.`;
+}
