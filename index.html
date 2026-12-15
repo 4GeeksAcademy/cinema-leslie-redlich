@@ -1,26 +1,64 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Hello World with Typescript</title>
+    <title>Cinema Seat Manager</title>
   </head>
-  <body class="min-h-screen bg-slate-100 text-slate-900">
-    <main class="mx-auto flex min-h-screen max-w-2xl flex-col items-center justify-center gap-6 p-6">
-      <h1 class="text-4xl font-bold tracking-tight">Hello World with Typescript</h1>
+  <body class="min-h-screen bg-stone-50 text-stone-800">
+    <main class="mx-auto flex max-w-3xl flex-col items-center gap-6 p-6">
+      <header class="text-center">
+        <h1 class="text-3xl font-bold tracking-tight">Cinema Seat Manager</h1>
+        <p class="mt-1 text-sm text-stone-500">Haz clic en un asiento libre para reservarlo.</p>
+      </header>
 
-      <section class="w-full max-w-md overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-        <img
-          src="/rigo-baby.jpg"
-          alt="Hello Rigo"
-          class="h-64 w-full bg-slate-50 object-contain p-2"
-        />
-        <div class="p-5">
-          <h2 class="text-xl font-semibold text-slate-900">Hello Rigo</h2>
-          <p id="app" class="mt-2 text-sm text-slate-600"></p>
-        </div>
-      </section>
+      <!-- Pantalla del cine -->
+      <div
+        class="w-4/5 bg-stone-300 py-1 text-center text-sm tracking-[0.3em] text-stone-600"
+        style="clip-path: polygon(0 0, 100% 0, 92% 100%, 8% 100%)"
+      >
+        PANTALLA
+      </div>
+
+      <!-- Mapa de asientos: lo dibuja src/web.ts -->
+      <div id="seat-map" class="grid grid-cols-11 gap-2"></div>
+
+      <!-- Leyenda -->
+      <div class="flex flex-wrap justify-center gap-6 text-sm">
+        <span class="flex items-center gap-2">
+          <span class="flex h-6 w-6 items-center justify-center rounded border border-emerald-500 bg-emerald-50 text-xs font-bold text-emerald-800">L</span>
+          Libre (0)
+        </span>
+        <span class="flex items-center gap-2">
+          <span class="flex h-6 w-6 items-center justify-center rounded border border-red-400 bg-red-50 text-xs font-bold text-red-800">X</span>
+          Ocupado (1)
+        </span>
+        <span class="flex items-center gap-2">
+          <span class="flex h-6 w-6 items-center justify-center rounded border border-amber-600 bg-amber-300 text-xs font-bold text-amber-900">L</span>
+          Par contiguo
+        </span>
+      </div>
+
+      <!-- Conteo -->
+      <p id="counter" class="text-lg font-semibold"></p>
+
+      <!-- Botones -->
+      <div class="flex flex-wrap justify-center gap-3">
+        <button id="find-pair" class="rounded-lg bg-amber-500 px-4 py-2 font-semibold text-white hover:bg-amber-600">
+          Buscar 2 asientos juntos
+        </button>
+        <button id="reserve-pair" class="hidden rounded-lg bg-emerald-600 px-4 py-2 font-semibold text-white hover:bg-emerald-700">
+          Reservar el par
+        </button>
+        <button id="reset" class="rounded-lg bg-stone-200 px-4 py-2 font-semibold hover:bg-stone-300">
+          Vaciar sala
+        </button>
+      </div>
+
+      <!-- Mensaje de la última operación -->
+      <p id="message" class="min-h-6 text-center font-medium"></p>
     </main>
-    <script type="module" src="/src/main.ts"></script>
+
+    <script type="module" src="/src/web.ts"></script>
   </body>
 </html>
