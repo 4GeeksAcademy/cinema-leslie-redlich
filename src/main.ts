@@ -21,15 +21,15 @@ function printReport(seats: number[][]): void {
   displaySeats(seats);
 
   const [occupied, free] = countSeats(seats);
-  console.log(`📊 Ocupados: ${occupied} | Libres: ${free}`);
+  console.log(`Ocupados: ${occupied} | Libres: ${free}`);
 
   const pair = findAdjacentSeats(seats);
   if (pair.length > 0) {
     console.log(
-      `👥 Asientos contiguos encontrados: fila ${pair[0][0]}, columnas ${pair[0][1]} y ${pair[1][1]}.`
+      `Asientos contiguos encontrados: fila ${pair[0][0]}, columnas ${pair[0][1]} y ${pair[1][1]}.`
     );
   } else {
-    console.log("🚫 No hay dos asientos libres contiguos en la sala.");
+    console.log("No hay dos asientos libres contiguos en la sala.");
   }
 }
 
@@ -97,4 +97,4 @@ for (let row = 0; row < ROWS; row++) {
 }
 printReport(fullRoom);
 // Intentar reservar en una sala llena debe fallar
-console.log(reserveSeat(fullRoom, 4, 4));
+console.log(reserveSeat(fullRoom, 2, 5));

@@ -76,17 +76,17 @@ export function displaySeats(seats: number[][]): void {
 export function reserveSeat(seats: number[][], row: number, col: number): string {
   // 1) ¿Existe ese asiento en la sala?
   if (row < 0 || row >= ROWS || col < 0 || col >= COLUMNS) {
-    return `❌ Error: el asiento (fila ${row}, columna ${col}) no existe en la sala.`;
+    return `Error: el asiento (fila ${row}, columna ${col}) no existe en la sala.`;
   }
 
   // 2) ¿Ya está ocupado?
   if (seats[row][col] === OCCUPIED) {
-    return `❌ El asiento (fila ${row}, columna ${col}) ya está ocupado.`;
+    return `El asiento (fila ${row}, columna ${col}) ya está ocupado.`;
   }
 
   // 3) Está libre: lo reservamos
   seats[row][col] = OCCUPIED;
-  return `✅ Reserva confirmada: fila ${row}, columna ${col}.`;
+  return `Reserva confirmada: fila ${row}, columna ${col}.`;
 }
 
 /**
