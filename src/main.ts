@@ -2,7 +2,13 @@
 // Punto de entrada: aquí probamos las funciones de cinema.ts
 // Ejecutar con:  npm run console
 // =====================================================
-import { createSeatMatrix, displaySeats, reserveSeat, countSeats } from "./cinema";
+import {
+  createSeatMatrix,
+  displaySeats,
+  reserveSeat,
+  countSeats,
+  findAdjacentSeats,
+} from "./cinema";
 
 const seats = createSeatMatrix();
 
@@ -16,3 +22,13 @@ displaySeats(seats);
 // countSeats devuelve [ocupados, libres]; los separamos en dos variables
 const [occupied, free] = countSeats(seats);
 console.log(`📊 Ocupados: ${occupied} | Libres: ${free}`);
+
+// Buscar dos asientos juntos
+const pair = findAdjacentSeats(seats);
+if (pair.length > 0) {
+  console.log(
+    `👥 Asientos contiguos encontrados: fila ${pair[0][0]}, columnas ${pair[0][1]} y ${pair[1][1]}.`
+  );
+} else {
+  console.log("🚫 No hay dos asientos libres contiguos en la sala.");
+}

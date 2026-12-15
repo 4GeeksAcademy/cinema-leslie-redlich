@@ -110,3 +110,28 @@ export function countSeats(seats: number[][]): number[] {
 
   return [occupied, free];
 }
+
+/**
+ * Busca el PRIMER par de asientos libres contiguos (uno al lado del otro
+ * en la misma fila). Recorre la sala de arriba a abajo y de izquierda a derecha.
+ * Devuelve las dos posiciones: [[fila, columna], [fila, columna + 1]].
+ * Si no hay ningún par libre, devuelve un arreglo vacío [].
+ */
+export function findAdjacentSeats(seats: number[][]): number[][] {
+  for (let row = 0; row < seats.length; row++) {
+    // Llegamos solo hasta la penúltima columna,
+    // porque comparamos cada asiento con el de su derecha (col + 1)
+    for (let col = 0; col < seats[row].length - 1; col++) {
+      if (seats[row][col] === FREE && seats[row][col + 1] === FREE) {
+        // Encontramos el primero: lo devolvemos y la búsqueda termina
+        return [
+          [row, col],
+          [row, col + 1],
+        ];
+      }
+    }
+  }
+
+  // Recorrimos toda la sala sin encontrar ningún par
+  return [];
+}
