@@ -88,3 +88,25 @@ export function reserveSeat(seats: number[][], row: number, col: number): string
   seats[row][col] = OCCUPIED;
   return `✅ Reserva confirmada: fila ${row}, columna ${col}.`;
 }
+
+/**
+ * Cuenta cuántos asientos están ocupados y cuántos libres en toda la sala.
+ * Devuelve un arreglo de 2 números: [ocupados, libres].
+ * (Usamos un arreglo y no un objeto, como pide el proyecto.)
+ */
+export function countSeats(seats: number[][]): number[] {
+  let occupied = 0;
+  let free = 0;
+
+  for (let row = 0; row < seats.length; row++) {
+    for (let col = 0; col < seats[row].length; col++) {
+      if (seats[row][col] === OCCUPIED) {
+        occupied++;
+      } else {
+        free++;
+      }
+    }
+  }
+
+  return [occupied, free];
+}
